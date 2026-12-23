@@ -57,4 +57,4 @@ Alternativ als root:
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/gottschalkfelix4-source/tesla-home/main/unraid/install.sh)"
 ```
 
-Das private Repository muss dafür erreichbar sein, sonst das Template und den Build lokal ausführen.
+Das Repository ist öffentlich. Alternativ Template und Image lokal bauen.
