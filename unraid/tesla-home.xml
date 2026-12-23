@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Tesla-Home</Name>
+  <Repository>tesla-home:latest</Repository>
+  <Registry>https://github.com/gottschalkfelix4-source/tesla-home</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/gottschalkfelix4-source/tesla-home/issues</Support>
+  <Project>https://github.com/gottschalkfelix4-source/tesla-home</Project>
+  <Overview>Selbst gehostetes Tesla-Dashboard mit Life360-ähnlicher Oberfläche. Zeigt Fahrten, Akkuverbrauch, Durchschnittswerte, Temperaturen, Höhenprofile und eine interaktive Karte.
+
+Ohne Tesla-Zugangsdaten startet der Container im Demo-Modus. Für Live-Daten TESLA_CLIENT_ID, TESLA_CLIENT_SECRET und TESLA_REFRESH_TOKEN setzen. Persistente Daten liegen unter /data.
+
+Das Image wird lokal gebaut: docker build -t tesla-home:latest .</Overview>
+  <Category>Tools: Other</Category>
+  <WebUI>http://[IP]:[PORT:8787]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/gottschalkfelix4-source/tesla-home/main/unraid/tesla-home.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/gottschalkfelix4-source/tesla-home/main/unraid/icon.svg</Icon>
+  <ExtraParams/>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires>Tesla Developer App mit Fleet API, Client-ID und Refresh-Token für Live-Daten. Ohne Tokens läuft der Demo-Modus.</Requires>
+  <Config Name="WebUI" Target="8787" Default="8787" Mode="tcp" Description="Web-Oberfläche des Tesla-Dashboards" Type="Port" Display="always" Required="true" Mask="false">8787</Config>
+  <Config Name="Appdata" Target="/data" Default="/mnt/user/appdata/tesla-home" Mode="rw" Description="Persistente Datenbank, Tokens und Fahrtenhistorie" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/tesla-home</Config>
+  <Config Name="DEMO_MODE" Target="DEMO_MODE" Default="true" Mode="" Description="true = Demodaten, false = Tesla Fleet API" Type="Variable" Display="always" Required="true" Mask="false">true|false</Config>
+  <Config Name="TESLA_CLIENT_ID" Target="TESLA_CLIENT_ID" Default="" Mode="" Description="Client-ID der Tesla Developer App" Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="TESLA_CLIENT_SECRET" Target="TESLA_CLIENT_SECRET" Default="" Mode="" Description="Client-Secret der Tesla Developer App" Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="TESLA_REFRESH_TOKEN" Target="TESLA_REFRESH_TOKEN" Default="" Mode="" Description="Aktueller Tesla Refresh-Token. Wird nach Token-Refresh in /data gespeichert." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="TESLA_ACCESS_TOKEN" Target="TESLA_ACCESS_TOKEN" Default="" Mode="" Description="Optionaler Access-Token. Kann leer bleiben, wenn ein Refresh-Token gesetzt ist." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="TESLA_REGION" Target="TESLA_REGION" Default="eu" Mode="" Description="Fleet-API-Region: eu, na oder apac" Type="Variable" Display="always" Required="true" Mask="false">eu|na|apac</Config>
+  <Config Name="TESLA_VIN" Target="TESLA_VIN" Default="" Mode="" Description="Optional: VIN des Fahrzeugs. Leer lassen, um das erste Fahrzeug zu verwenden." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="TZ" Target="TZ" Default="Europe/Berlin" Mode="" Description="Zeitzone" Type="Variable" Display="advanced" Required="false" Mask="false">Europe/Berlin</Config>
+  <Config Name="DATA_DIR" Target="DATA_DIR" Default="/data" Mode="" Description="Internes Datenverzeichnis im Container" Type="Variable" Display="advanced" Required="false" Mask="false">/data</Config>
+</Container>

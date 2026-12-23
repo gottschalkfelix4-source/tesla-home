@@ -1,0 +1,25 @@
+services:
+  tesla-home:
+    build: .
+    image: tesla-home:latest
+    container_name: tesla-home
+    restart: unless-stopped
+    ports:
+      - "8787:8787"
+    environment:
+      TZ: Europe/Berlin
+      PORT: "8787"
+      HOSTNAME: 0.0.0.0
+      DATA_DIR: /data
+      DEMO_MODE: "true"
+      TESLA_CLIENT_ID: ""
+      TESLA_CLIENT_SECRET: ""
+      TESLA_ACCESS_TOKEN: ""
+      TESLA_REFRESH_TOKEN: ""
+      TESLA_REGION: eu
+      TESLA_VIN: ""
+    volumes:
+      - tesla-home-data:/data
+
+volumes:
+  tesla-home-data:
